@@ -89,57 +89,17 @@ func convert(filename string) {
 	// }
 }
 
-// compare two colors by their RGB values
+// Compare colors lexicographically, using green and blue only to break ties.
 func colorCmp(c1, c2 color.Color) bool {
-	// r1, g1, b1, _ := c1.RGBA()
-	// r2, g2, b2, _ := c2.RGBA()
-	// return r1 < r2 && g1 < g2 && b1 < b2
-
-	// single color comparison
-	// r1, _, _, _ := c1.RGBA()
-	// r2, _, _, _ := c2.RGBA()
-	// return r1 < r2
-
-	// r1, g1, b1, _ := c1.RGBA()
-	// r2, g2, b2, _ := c2.RGBA()
-	// if r1 < r2 {
-	// 	return true
-	// } else if r1 == r2 {
-	// 	if g1 < g2 {
-	// 		return true
-	// 	} else if g1 == g2 {
-	// 		if b1 < b2 {
-	// 			return true
-	// 		}
-	// 	}
-	// }
-	// return false
-
 	r1, g1, b1, _ := c1.RGBA()
 	r2, g2, b2, _ := c2.RGBA()
-	if r1 < r2 {
-		return true
-	} else {
-		if g1 < g2 {
-			return true
-		} else {
-			if b1 < b2 {
-				return true
-			}
-		}
+	if r1 != r2 {
+		return r1 < r2
 	}
-	return false
-
-	// pure color judgement
-	// ffxx00: 00-ff
-	// xxff00: ff-00
-	// 00ffxx: 00-ff
-	// 00xxff: ff-00
-	// xx00ff: 00-ff
-	// ff00xx: ff-00
-
-	// return lightConvert(r1, g1, b1) < lightConvert(r2, g2, b2)
-
+	if g1 != g2 {
+		return g1 < g2
+	}
+	return b1 < b2
 }
 
 // func lightConvert(r, g, b uint32) uint32 {
